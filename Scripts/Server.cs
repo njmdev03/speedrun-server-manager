@@ -1,129 +1,62 @@
-using Godot;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 
 
-public partial class Server : Node
+public class Server
 {
-	// private Control gui;
+    private Process process { get; set; }
+    public string Arguments { get; set; }
+	public string SavePath { get; set; }
+	public string WorkingDir { get; set; }
+	public string JavaPath { get; set; }
 
-	private Process process;
-	[Export]
-	private string arguments;
-	[Export]
-	private string serverName;
-	[Export]
-	private string savePath;
-	[Export]
-	private string workingDir;
-	[Export]
-	private string javaPath;
+	public event EventHandler ServerStartedEvent;
+    public event EventHandler ServerReadyEvent;
+    public event EventHandler ServerStoppingEvent;
+    public event EventHandler serverStoppedEvent;
+    public event EventHandler ServerKilledEvent;
 
-	[Signal]
-	public delegate void ServerStartedEventHandler();
+    public delegate void ServerOutputHandler(object sender, ServerOutputArgs args);
+    public event ServerOutputHandler ServerOutputEvent;
 
-	[Signal]
-	public delegate void ServerReadyEventHandler(string timeToDone);
+    public delegate void ServerErrorOutputHandler(object sender, ServerErrorOutputArgs args);
+    public event ServerErrorOutputHandler ServerErrorOutputEvent;
 
-	[Signal]
-	public delegate void ServerStoppingEventHandler();
 
-	[Signal]
-	public delegate void ServerStoppedEventHandler();
-
-	[Signal]
-	public delegate void ServerKilledEventHandler();
-
-	[Signal]
-	public delegate void ServerOutputEventHandler(string serverOutput);
-
-	[Signal]
-	public delegate void ServerErrorEventHandler(string serverError);
-
-	[Signal]
-	public delegate void ServerNameChangedEventHandler(string oldName, string newName);
-
-	public override void _Ready()
-	{
-		// Called every time the node is added to the scene.
-		// Initialization here.
-		// gui = GetNode<Control>("/root/Main");
-	}
-
-	public void SetArgs(string newArgs) {
-		// GD.Print(String.Format("New arguments {0}", newArgs));
-		arguments = newArgs;
-	}
-
-	public string GetArgs() {
-		return arguments;
-	}
-
-	public void SetWorkingDir(string dir){
-		workingDir = dir;
-	}
-
-	public void SetJavaPath(string path) {
-		javaPath = path;
-	}
-
-	public void SetSavePath(string newSavePath){
-		savePath = newSavePath;
-	}
-
-	public string GetSavePath(){
-		return savePath;
-	}
-
-	public void SetServerName(string newServerName) {
-		// GD.Print(String.Format("New server name {0}", newServerName));
-		EmitSignal(SignalName.ServerNameChanged, serverName, newServerName);
-		serverName = newServerName;
-	}
-
-	public string GetServerName() {
-		return serverName;
-	}
-
-	public void StartServer() {
-		
+    public void StartServer() {
 		if (ServerIsRunning()) {
-			GD.Print(":(" + ServerIsRunning());
-			return;
+            throw new InvalidOperationException("Server cannot be started if it is already running.");
+            return;
 		}
 
 		try
 		{
-			GD.Print("Launching server with " + arguments);
 			process = new Process();
-			// process = Process.Start("C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.8.7-hotspot\\bin\\java.exe"/**arguments*/);
-			// GD.Print("uwu");
 			process.StartInfo.FileName = javaPath;
 			process.StartInfo.Arguments = arguments;
 			process.StartInfo.WorkingDirectory = workingDir;
 			process.StartInfo.UseShellExecute = false;
-			// GD.Print("You dumb");
 			process.StartInfo.RedirectStandardOutput = true;
 			process.StartInfo.RedirectStandardError = true;
 			process.StartInfo.RedirectStandardInput = true;
 			process.StartInfo.UseShellExecute = false;
 			process.StartInfo.CreateNoWindow = true;
 			process.EnableRaisingEvents = true;
-			// GD.Print("that went alright");
 			process.OutputDataReceived += (sender, args) => CallDeferred("SendServerOutput", args.Data);
 			process.ErrorDataReceived += (sender, args) => CallDeferred("SendServerErrorOutput", args.Data);
 			process.Exited += (sender, args) => CallDeferred("OnServerExit");
-			// GD.Print("all good here");
 			process.Start();
-			// GD.Print("got past tthe hard part " + process.StartInfo.RedirectStandardOutput);
 			process.BeginOutputReadLine();
 			process.BeginErrorReadLine();
-			// GD.Print("good heavens");
 		} catch (Exception e) {
-			GD.PrintErr("Something went wrong starting the server." + e);
-			return;
+            throw new SystemException("Failed to start server. This is likely due to incorrect paths or other issues. Please check passed values.");
+            return;
+		} finally {
+			if (ServerIsRunning()) {
+				ServerStarted.
+			}
 		}
 
 		if (process == null || process.HasExited) {
@@ -231,4 +164,38 @@ public partial class Server : Node
 			}
 		}
 	}
+
+	protected virtual void OnRaiseServerStartedEvent()
+	{
+		// Make a temporary copy of the event to avoid possibility of
+		// a race condition if the last subscriber unsubscribes
+		// immediately after the null check and before the event is raised.
+		ServerStartedEvent raiseEvent = ServerStartedEvent;
+
+		// Event will be null if there are no subscribers
+		if (raiseEvent != null)
+		{
+			// Call to raise the event.
+			raiseEvent(this);
+		}
+	}
+
+}
+
+public class ServerOutputArgs : EventArgs
+{
+    public string Output { get; set; }
+
+	public ServerOutputArgs(string output) {
+        Output = output;
+    }
+}
+
+public class ServerErrorOutputArgs : EventArgs
+{
+    public string Error { get; set; }
+
+	public ServerOutputArgs(string error) {
+        Error = error;
+    }
 }

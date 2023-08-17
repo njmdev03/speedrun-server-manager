@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://cnm78mbfj50em"]
 
-[ext_resource type="Script" path="res://Scripts/Server.cs" id="1_7mj4o"]
+[ext_resource type="Script" path="res://Scripts/ServerManager.cs" id="1_7mj4o"]
 [ext_resource type="Script" path="res://Scripts/server_name.gd" id="2_oy5qm"]
 [ext_resource type="Script" path="res://Scripts/server_button_handeler.gd" id="2_wlat8"]
 [ext_resource type="Script" path="res://Scripts/custom_commands_watcher.gd" id="3_7rlco"]
