@@ -12,13 +12,18 @@ extends Node
 
 ## A log level. These may be used to refer to a single level, or a level and all levels below it.
 enum Level {
-    ERROR, ## Log only errors. The error level also uses
-    WARNING,
-    INFO,
-    VERBOSE,
-    DEBUG
+    ERROR, ## Log only errors. The error level also uses printerr() when outputting to console.
+    WARNING, ## Log errors and warnings.
+    INFO, ## Log info, and above
+    VERBOSE, ## Log verbose, and above
+    DEBUG ## Log debug, and above
 }
-enum Time_Mode {MSEC, USEC, SYSTEM}
+## What style of time to use for the logged timestamp.
+enum Time_Mode {
+    MSEC, ## Will use the number of milliseconds since your application started.
+    USEC, ## Will use the number of microseconds since your application started.
+    SYSTEM ## Will use the date and time from the system.
+}
 
 
 @export_category("Logger")
@@ -40,10 +45,7 @@ enum Time_Mode {MSEC, USEC, SYSTEM}
 @export var log_level := Level.INFO
 ## The default label to use for logs if one isn't provided.
 @export var default_label := "System"
-## What style of time to use for the logged timestamp. [br]
-##     MSEC will use the number of milliseconds since your application started. [br]
-##     USEC will use the number of microseconds since your application started. [br]
-##     SYSTEM will use the date and time from the system.
+## What style of time to use for the logged timestamp.
 @export var time_mode := Time_Mode.MSEC
 
 @export_group("Level Texts")
@@ -83,6 +85,10 @@ func error(message: String, label: String = default_label):
 
 func warn(message: String, label: String = default_label):
     write_log(message, label, Level.WARNING)
+
+
+func warning(message: String, label: String = default_label):
+    warn(message, label)
 
 
 func info(message: String, label: String = default_label):
