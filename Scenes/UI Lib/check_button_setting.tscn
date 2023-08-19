@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://gx6vrnj2ip3"]
 
-[ext_resource type="Script" path="res://Scripts/UI Lib/check_button_setting.gd" id="1_57crp"]
+[ext_resource type="Script" path="res://Scripts/Settings Lib/UI/check_button_setting.gd" id="1_57crp"]
 [ext_resource type="Script" path="res://Scripts/Settings Lib/setting.gd" id="1_tufsv"]
 
 [node name="CheckButton Setting" type="CheckButton"]

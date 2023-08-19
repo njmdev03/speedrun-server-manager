@@ -95,13 +95,22 @@ script = ExtResource("4_uhfxh")
 layout_mode = 2
 script = ExtResource("5_78ww4")
 
-[connection signal="ServerError" from="Server Manager" to="Server Log" method="_on_server_manager_server_error"]
-[connection signal="ServerKilled" from="Server Manager" to="Server Log" method="_on_server_manager_server_killed"]
-[connection signal="ServerNameChanged" from="Server Manager" to="Server Name" method="_on_server_manager_server_name_changed"]
-[connection signal="ServerOutput" from="Server Manager" to="Server Log" method="_on_server_manager_server_output"]
-[connection signal="ServerStarted" from="Server Manager" to="Server Log" method="_on_server_manager_server_started"]
-[connection signal="ServerStopped" from="Server Manager" to="Server Log" method="_on_server_manager_server_stopped"]
-[connection signal="ServerStopping" from="Server Manager" to="Server Log" method="_on_server_manager_server_stopping"]
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "r"
+fit_content = true
+
 [connection signal="pressed" from="Server Controls Center/Server Controls HBox/Start Button" to="Server Button Handeler" method="_on_start_button_pressed"]
 [connection signal="pressed" from="Server Controls Center/Server Controls HBox/Stop Button" to="Server Button Handeler" method="_on_stop_button_pressed"]
 [connection signal="pressed" from="Server Controls Center/Server Controls HBox/Force Stop Button" to="Server Button Handeler" method="_on_force_stop_button_pressed"]

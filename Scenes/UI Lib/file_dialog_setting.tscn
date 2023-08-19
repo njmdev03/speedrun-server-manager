@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bal0q2iabufe5"]
 
 [ext_resource type="Script" path="res://Scripts/Settings Lib/setting.gd" id="1_fetei"]
-[ext_resource type="Script" path="res://Scripts/UI Lib/file_dialog_setting.gd" id="1_naqxx"]
+[ext_resource type="Script" path="res://Scripts/Settings Lib/UI/file_dialog_setting.gd" id="1_uj55s"]
 
 [node name="FileDialog Setting" type="HBoxContainer"]
 anchors_preset = 15
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_naqxx")
+script = ExtResource("1_uj55s")
 
 [node name="Setting" type="Node" parent="."]
 script = ExtResource("1_fetei")

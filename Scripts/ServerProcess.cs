@@ -1,15 +1,36 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 
 
-public class Server
+public class ServerProcess
 {
-    private Process process { get; set; }
-    public string Arguments { get; set; }
-	public string SavePath { get; set; }
-	public string WorkingDir { get; set; }
+	private Process _process;
+
+	private string _arguments;
+    public string Arguments {
+		get {
+			return _arguments;
+		} set {
+			_arguments = value;
+		}
+	}
+
+	private string _workingDir;
+	public string WorkingDir { 
+		get {
+			return _workingDir;
+		}
+		set{
+			if (Path.) {
+
+			}
+		}
+	}
+
+	private string _javaPath;
 	public string JavaPath { get; set; }
 
 	public event EventHandler ServerStartedEvent;
@@ -24,45 +45,57 @@ public class Server
     public delegate void ServerErrorOutputHandler(object sender, ServerErrorOutputArgs args);
     public event ServerErrorOutputHandler ServerErrorOutputEvent;
 
+	public ServerProcess() {
+
+	}
 
     public void StartServer() {
 		if (ServerIsRunning()) {
             throw new InvalidOperationException("Server cannot be started if it is already running.");
-            return;
+		}
+
+		process = new Process();
+		process.StartInfo.FileName = JavaPath;
+		process.StartInfo.Arguments = Arguments;
+		process.StartInfo.WorkingDirectory = WorkingDir;
+		process.StartInfo.UseShellExecute = false;
+		process.StartInfo.RedirectStandardOutput = true;
+		process.StartInfo.RedirectStandardError = true;
+		process.StartInfo.RedirectStandardInput = true;
+		process.StartInfo.UseShellExecute = false;
+		process.StartInfo.CreateNoWindow = true;
+		process.EnableRaisingEvents = true;
+
+		try
+		{
+			process.OutputDataReceived += (sender, args) => SendServerOutput(args.Data);
+			process.ErrorDataReceived += (sender, args) => SendServerErrorOutput(args.Data);
+			process.Exited += (sender, args) => OnServerExit();
+		} catch (Exception e) {
+            throw new SystemException("Failed to subscribe to process events.");
 		}
 
 		try
 		{
-			process = new Process();
-			process.StartInfo.FileName = javaPath;
-			process.StartInfo.Arguments = arguments;
-			process.StartInfo.WorkingDirectory = workingDir;
-			process.StartInfo.UseShellExecute = false;
-			process.StartInfo.RedirectStandardOutput = true;
-			process.StartInfo.RedirectStandardError = true;
-			process.StartInfo.RedirectStandardInput = true;
-			process.StartInfo.UseShellExecute = false;
-			process.StartInfo.CreateNoWindow = true;
-			process.EnableRaisingEvents = true;
-			process.OutputDataReceived += (sender, args) => CallDeferred("SendServerOutput", args.Data);
-			process.ErrorDataReceived += (sender, args) => CallDeferred("SendServerErrorOutput", args.Data);
-			process.Exited += (sender, args) => CallDeferred("OnServerExit");
 			process.Start();
-			process.BeginOutputReadLine();
-			process.BeginErrorReadLine();
-		} catch (Exception e) {
-            throw new SystemException("Failed to start server. This is likely due to incorrect paths or other issues. Please check passed values.");
-            return;
-		} finally {
-			if (ServerIsRunning()) {
-				ServerStarted.
-			}
+		} catch (ObjectDisposedException e) {
+			throw e;
+		} catch (InvalidOperationException) {
+			throw new InvalidOperationException("Failed to start the process. JavaPath was not specified.");
+		} catch (Win32Exception e) {
+			throw e;
+		} catch (PlatformNotSupportedException) {
+			throw new PlatformNotSupportedException("The current operating system does not have shell support.");
 		}
 
 		if (process == null || process.HasExited) {
-			// GD.Print("AAAAAAAAAAA");
+			// TODO: LOG
 			return;
 		}
+
+		process.BeginOutputReadLine();
+		process.BeginErrorReadLine();
+
 		// GD.Print("owo");
 		EmitSignal(SignalName.ServerStarted);
 	}
@@ -195,7 +228,7 @@ public class ServerErrorOutputArgs : EventArgs
 {
     public string Error { get; set; }
 
-	public ServerOutputArgs(string error) {
+	public ServerErrorOutputArgs(string error) {
         Error = error;
     }
 }

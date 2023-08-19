@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dkjgx2dxbvebu"]
 
-[ext_resource type="Script" path="res://Scripts/UI Lib/spin_box_setting.gd" id="1_7c1ih"]
+[ext_resource type="Script" path="res://Scripts/Settings Lib/UI/spin_box_setting.gd" id="1_7c1ih"]
 [ext_resource type="Script" path="res://Scripts/Settings Lib/setting.gd" id="2_85y81"]
 
 [node name="SpinBox Setting" type="SpinBox"]

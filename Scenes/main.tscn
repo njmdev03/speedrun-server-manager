@@ -19,12 +19,12 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_qh816")
-_settings_and_groups = Array[NodePath]([NodePath("Servers Manager"), NodePath("V Box/Main Application Tabs/Settings/Settings/Java Path/FileDialog Setting"), NodePath("V Box/Main Application Tabs/Settings/Settings/Save Path/FileDialog Setting"), NodePath("V Box/Main Application Tabs/Settings/Settings/Custom Commands/CheckButton Setting")])
+_settings_and_groups = Array[NodePath]([NodePath("Servers Manager"), NodePath("V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings/Java Path/FileDialog Setting"), NodePath("V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings/Save Path/FileDialog Setting"), NodePath("V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings/Custom Commands/CheckButton Setting")])
 
 [node name="Servers Manager" type="Node" parent="." node_paths=PackedStringArray("_servers_parent", "_servers_settings_parent")]
 script = ExtResource("2_08toi")
-_servers_parent = NodePath("../V Box/Main Application Tabs/Servers/Servers")
-_servers_settings_parent = NodePath("../V Box/Main Application Tabs/Server Settings/Server Settings")
+_servers_parent = NodePath("../V Box/MarginContainer/Main Application Tabs/Servers/Servers/Servers Parent")
+_servers_settings_parent = NodePath("../V Box/MarginContainer/Main Application Tabs/Server Settings/Server Settings/Server Settings")
 _key = "Servers"
 
 [node name="Backround" type="ColorRect" parent="."]
@@ -54,66 +54,79 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Main Application Tabs" type="TabContainer" parent="V Box"]
+[node name="MarginContainer" type="MarginContainer" parent="V Box"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Servers" type="ScrollContainer" parent="V Box/Main Application Tabs"]
+[node name="Main Application Tabs" type="TabContainer" parent="V Box/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Servers" type="MarginContainer" parent="V Box/MarginContainer/Main Application Tabs"]
+visible = false
 layout_mode = 2
 
-[node name="Servers" type="HBoxContainer" parent="V Box/Main Application Tabs/Servers"]
+[node name="Servers" type="ScrollContainer" parent="V Box/MarginContainer/Main Application Tabs/Servers"]
+layout_mode = 2
+
+[node name="Servers Parent" type="HBoxContainer" parent="V Box/MarginContainer/Main Application Tabs/Servers/Servers"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Server Settings" type="ScrollContainer" parent="V Box/Main Application Tabs"]
-visible = false
+[node name="Server Settings" type="MarginContainer" parent="V Box/MarginContainer/Main Application Tabs"]
+layout_mode = 2
+
+[node name="Server Settings" type="ScrollContainer" parent="V Box/MarginContainer/Main Application Tabs/Server Settings"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Server Settings" type="HBoxContainer" parent="V Box/Main Application Tabs/Server Settings"]
+[node name="Server Settings" type="HBoxContainer" parent="V Box/MarginContainer/Main Application Tabs/Server Settings/Server Settings"]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Add Server" parent="V Box/Main Application Tabs/Server Settings/Server Settings" instance=ExtResource("5_1a6kc")]
+[node name="Add Server" parent="V Box/MarginContainer/Main Application Tabs/Server Settings/Server Settings/Server Settings" instance=ExtResource("5_1a6kc")]
 layout_mode = 2
 
-[node name="Settings" type="ScrollContainer" parent="V Box/Main Application Tabs"]
+[node name="Settings" type="MarginContainer" parent="V Box/MarginContainer/Main Application Tabs"]
 visible = false
 layout_mode = 2
 
-[node name="Settings" type="VBoxContainer" parent="V Box/Main Application Tabs/Settings"]
+[node name="Settings" type="ScrollContainer" parent="V Box/MarginContainer/Main Application Tabs/Settings"]
+layout_mode = 2
+
+[node name="Settings" type="VBoxContainer" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Java Path" parent="V Box/Main Application Tabs/Settings/Settings" instance=ExtResource("7_qficx")]
+[node name="Java Path" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings" instance=ExtResource("7_qficx")]
 layout_mode = 2
 label = "Java Path"
 
-[node name="FileDialog Setting" parent="V Box/Main Application Tabs/Settings/Settings/Java Path" instance=ExtResource("8_a7inn")]
+[node name="FileDialog Setting" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings/Java Path" instance=ExtResource("8_a7inn")]
 layout_mode = 2
 size_flags_horizontal = 3
 setting_key = "java_path"
 filters = PackedStringArray("java.exe; JAVA Executable")
 
-[node name="Save Path" parent="V Box/Main Application Tabs/Settings/Settings" instance=ExtResource("7_qficx")]
+[node name="Save Path" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings" instance=ExtResource("7_qficx")]
 layout_mode = 2
 label = "Run Save Location"
 
-[node name="FileDialog Setting" parent="V Box/Main Application Tabs/Settings/Settings/Save Path" instance=ExtResource("8_a7inn")]
+[node name="FileDialog Setting" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings/Save Path" instance=ExtResource("8_a7inn")]
 layout_mode = 2
 size_flags_horizontal = 3
 setting_key = "save_path"
 file_mode = 2
 
-[node name="Custom Commands" parent="V Box/Main Application Tabs/Settings/Settings" instance=ExtResource("7_qficx")]
+[node name="Custom Commands" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings" instance=ExtResource("7_qficx")]
 layout_mode = 2
 label = "Enable Custom Commands"
 
-[node name="CheckButton Setting" parent="V Box/Main Application Tabs/Settings/Settings/Custom Commands" instance=ExtResource("6_hm1ri")]
+[node name="CheckButton Setting" parent="V Box/MarginContainer/Main Application Tabs/Settings/Settings/Settings/Custom Commands" instance=ExtResource("6_hm1ri")]
 layout_mode = 2
 setting_key = "use_custom_commands"
 
-[connection signal="add_server" from="V Box/Main Application Tabs/Server Settings/Server Settings/Add Server" to="Servers Manager" method="add_server"]
+[connection signal="add_server" from="V Box/MarginContainer/Main Application Tabs/Server Settings/Server Settings/Server Settings/Add Server" to="Servers Manager" method="add_server"]

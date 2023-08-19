@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b7ppolpkrl3lk"]
 
-[ext_resource type="Script" path="res://Scripts/UI Lib/line_edit_setting.gd" id="1_0vgvy"]
+[ext_resource type="Script" path="res://Scripts/Settings Lib/UI/line_edit_setting.gd" id="1_0vgvy"]
 [ext_resource type="Script" path="res://Scripts/Settings Lib/setting.gd" id="1_p8c3i"]
 
 [node name="LineEdit Setting" type="LineEdit"]

@@ -5,7 +5,7 @@ using System.IO;
 using System.IO.Compression;
 
 
-public partial class Server : Node
+public partial class ServerManager : Node
 {
 	// private Control gui;
 
@@ -88,7 +88,6 @@ public partial class Server : Node
 	}
 
 	public void StartServer() {
-		
 		if (ServerIsRunning()) {
 			GD.Print(":(" + ServerIsRunning());
 			return;
