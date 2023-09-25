@@ -20,8 +20,8 @@ enum Level {
 }
 ## What style of time to use for the logged timestamp.
 enum Time_Mode {
-    MSEC, ## Will use the number of milliseconds since your application started.
-    USEC, ## Will use the number of microseconds since your application started.
+    MSEC, ## Will use the number of milliseconds since the application started.
+    USEC, ## Will use the number of microseconds since the application started.
     SYSTEM ## Will use the date and time from the system.
 }
 
